@@ -1,1 +1,1 @@
-Welcome to the com.webaccessglobal.module.civimobile wiki!
+Welcome to the CiviMobile wiki!
