@@ -1,5 +1,5 @@
 
-# Using zip file
+**Using zip file**
 
 1. Go to https://github.com/webaccess/com.webaccessglobal.module.civimobile
 2. Download the zip:( https://github.com/webaccess/com.webaccessglobal.module.civimobile/zipball/master)
@@ -10,7 +10,7 @@
    mv webaccess-com.webaccessglobal.module.civimobile-82bfbd0 com.webaccessglobal.module.civimobile
 5. Copy com.webaccessglobal.module.civimobile to your extensions folder and then follow extension installation instruction.
 
-# Using git clone
+**Using git clone**
 
 1. Go to your extension directory and then clone repository
    git clone git://github.com/webaccess/com.webaccessglobal.module.civimobile.git
