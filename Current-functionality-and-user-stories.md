@@ -1,13 +1,12 @@
 ## Contacts
 Currently:
-* [ ] Searchable by name.
+* [x] Searchable by name.
 * [ ] Can create, edit, and view; however, the default fields available are very restrictive and only one email, for example, can be entered. Different profiles can be chosen for Individuals, Organisations, and Households. When editing, sometimes some of the displayed fields aren't editable for some contacts.
 * [ ] Proximity search (optionally by postcode).
 
 We want:
-* [ ] Campaigners to be able to view a list of contacts to scroll through without having to initiate a search.
-* [ ] Campaigners to be able to view phone numbers and open the numbers in their phone dialers, view emails and open them in their mail programmes, etc.
-* [ ] Users to be able to fill in all contact fields when signing up and to edit all contact fields later.
+* [x] Campaigners to be able to view a list of contacts to scroll through without having to initiate a search.
+* [x] Campaigners to be able to view phone numbers and open the numbers in their phone dialers, view emails and open them in their mail programmes, etc.
 * [ ] Users to be able to enter multiple emails, phone numbers, addresses, etc. (tagged by 'Home', say).
 * [ ] Campaigners to be able to be search contacts by email, phone number, etc.
 
