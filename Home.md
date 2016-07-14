@@ -5,7 +5,7 @@ I am working on CiviMobile this summer as my GSOC project. You can view my propo
 
 * [x] **W/E 1 July**: Angular framework evaluation with current Civimobile back-end. Begin implementing Angular framework with existing reusable elements.
 
-* [ ] **08 July**: ^  
+* [x] **08 July**: ^  
 
 * [ ] **15 July**: Complete contact user stories.
 
