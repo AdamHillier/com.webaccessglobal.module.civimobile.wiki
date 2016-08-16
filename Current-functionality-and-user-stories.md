@@ -1,13 +1,13 @@
 ## Contacts
 Currently:
 * [x] Searchable by name.
-* [ ] Can create, edit, and view; however, the default fields available are very restrictive and only one email, for example, can be entered. Different profiles can be chosen for Individuals, Organisations, and Households. When editing, sometimes some of the displayed fields aren't editable for some contacts.
+* [x] Can create, edit, and view; however, the default fields available are very restrictive and only one email, for example, can be entered. Different profiles can be chosen for Individuals, Organisations, and Households. When editing, sometimes some of the displayed fields aren't editable for some contacts.
 * [x] Proximity search (optionally by postcode).
 
 We want:
 * [x] Campaigners to be able to view a list of contacts to scroll through without having to initiate a search.
 * [x] Campaigners to be able to view phone numbers and open the numbers in their phone dialers, view emails and open them in their mail programmes, etc.
-* [ ] Users to be able to enter multiple emails, phone numbers, addresses, etc. (tagged by 'Home', say).
+* [x] Users to be able to enter multiple emails, phone numbers, addresses, etc. (tagged by 'Home', say).
 * [x] Campaigners to be able to be search contacts by email, phone number, etc.
 
 ## Events
@@ -17,8 +17,8 @@ Currently:
 
 We want:
 * [x] Organisers to be able to view the descriptive fields of the event, such as location (on a map if possible), date and time, and contact details, on each event page.
-* [ ] Organisers to be able to sign attendees up to events, in addition to 'checking' them in. They should be able to record payments made to this end (but payment processing is beyond the scope of this project).
-* [ ] Organisers to be able to clearly distinguish between those attendees who have registered and already paid, and those who have registered to 'pay later' and who need to pay on the door.
+* [x] Organisers to be able to sign attendees up to events, in addition to 'checking' them in. They should be able to record payments made to this end (but payment processing is beyond the scope of this project).
+* [x] Organisers to be able to clearly distinguish between those attendees who have registered and already paid, and those who have registered to 'pay later' and who need to pay on the door.
 * [x] Organisers to be able to edit the descriptive fields of the event, such as location, to deal with last-minute changes.
 
 ## Memberships
@@ -35,7 +35,7 @@ Currently there is no donations functionality.
 We want:
 * [ ] Campaigners to be able to record contributions for existing donation pages, handled within CiviMobile.
 * [ ] Campaigners to be able to collect contributions from existing contacts and match the records in Civi.
-* [ ] Campaigners to be able to easily sign-up new contacts as part of the donation process.
+* [x] Campaigners to be able to easily sign-up new contacts as part of the donation process.
 
 ## Surveys
 Currently:
