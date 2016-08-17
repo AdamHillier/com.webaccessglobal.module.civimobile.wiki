@@ -27,7 +27,7 @@ Currently there is no membership functionality.
 We want:
 * [ ] Organisations to be able to sign people up for memberships easily, all via CiviMobile.
 * [ ] Organisations to be able to record payments as part of the sign-up process (again, payment processing is beyond the scope of the project).
-* [ ] Organisations to be able to edit membership type (i.e. 'Student', 'Lifetime', etc.) and membership end date.
+* [x] Organisations to be able to edit membership type (i.e. 'Student', 'Lifetime', etc.) and membership end date.
 
 ##Donations
 Currently there is no donations functionality.
