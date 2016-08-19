@@ -25,16 +25,16 @@ We want:
 Currently there is no membership functionality.
 
 We want:
-* [ ] Organisations to be able to sign people up for memberships easily, all via CiviMobile.
-* [ ] Organisations to be able to record payments as part of the sign-up process (again, payment processing is beyond the scope of the project).
+* [x] Organisations to be able to sign people up for memberships easily, all via CiviMobile.
+* [x] Organisations to be able to record payments as part of the sign-up process (again, payment processing is beyond the scope of the project).
 * [x] Organisations to be able to edit membership type (i.e. 'Student', 'Lifetime', etc.) and membership end date.
 
 ##Donations
 Currently there is no donations functionality.
 
 We want:
-* [ ] Campaigners to be able to record contributions for existing donation pages, handled within CiviMobile.
-* [ ] Campaigners to be able to collect contributions from existing contacts and match the records in Civi.
+* [x] Campaigners to be able to record contributions for existing donation pages, handled within CiviMobile.
+* [x] Campaigners to be able to collect contributions from existing contacts and match the records in Civi.
 * [x] Campaigners to be able to easily sign-up new contacts as part of the donation process.
 
 ## Surveys
@@ -47,8 +47,8 @@ We want:
 # Other comments
 
 ## Biggest challenges
-* [ ] ~~Working out how to to integrate on-site payment processor workflows into CiviMobile. We could just try to make the core payments page mobile friendly but then that's not part of the extension. There is a Payment api and a Payment Processor api that we can look into.~~ (I have decided not to work with payment processors, and just record payment records.)
-* [ ] Time management: the GSOC programme clashes heavily with my university exams.
+* ~~Working out how to to integrate on-site payment processor workflows into CiviMobile. We could just try to make the core payments page mobile friendly but then that's not part of the extension. There is a Payment api and a Payment Processor api that we can look into.~~ (I have decided not to work with payment processors, and just record payment records.)
+* Time management: the GSOC programme clashes heavily with my university exams.
 
 ## Technology
 The current implementation uses JQuery and JQuery-Mobile.
