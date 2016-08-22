@@ -1,5 +1,3 @@
-# GSOC Project: final wrap-up
-
 In July I was maintaining a project log for this project. Unfortunately I fell out of the habit of updating it, so now that I'm submitting the project, I'd like to provide this wrap-up.
 
 ## What I was able to accomplish
