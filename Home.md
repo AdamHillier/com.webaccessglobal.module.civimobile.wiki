@@ -7,16 +7,16 @@ I am working on CiviMobile this summer as my GSOC project. You can view my propo
 
 * [x] **08 July**: ^  
 
-* [ ] **15 July**: Complete contact user stories.
+* [x] **15 July**: Complete contact user stories.
 
-* [ ] **22 July**: ^   
+* [x] **22 July**: ^   
 
-* [ ] **29 July**: Fully integrate Angular framework.
+* [x] **29 July**: Fully integrate Angular framework.
 
-* [ ] **5 August**: Other CiviCRM entities.
+* [x] **5 August**: Other CiviCRM entities.
 
-* [ ] **12 August**: ^
+* [x] **12 August**: ^
 
-* [ ] **19 Aug**: Wrap up.
+* [x] **19 Aug**: Wrap up.
 
-* [ ] **23 Aug**: Final submission.
+* [x] **23 Aug**: Final submission.
