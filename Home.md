@@ -1,22 +1,51 @@
-## CiviMobile GSOC 2016 Project
-I am working on CiviMobile this summer as my GSOC project. You can view my proposal here: <https://summerofcode.withgoogle.com/projects/#4960791954456576>
+# GSOC Project: final wrap-up
 
-### Goals (subject to change)
+In July I was maintaining a project log for this project. Unfortunately I fell out of the habit of updating it, so now that I'm submitting the project, I'd like to provide this wrap-up.
 
-* [x] **W/E 1 July**: Angular framework evaluation with current Civimobile back-end. Begin implementing Angular framework with existing reusable elements.
+## What I was able to accomplish
 
-* [x] **08 July**: ^  
+My project involved taking an existing implementation of CiviMobile developed several years ago and reimplementing it in Angular - refreshing and updating the interface, fixing buggy behaviour, and overhauling and greatly expanding the feature set.
 
-* [x] **15 July**: Complete contact user stories.
+The list of features can be found in the README, and my original user stories document can be found [here](https://github.com/AdamHillier/com.webaccessglobal.module.civimobile/wiki/Current-functionality-and-user-stories).
 
-* [x] **22 July**: ^   
+I'm very happy to have delivered a finished product that I hope people can use, and tied up most loose ends. There are issues (see below) - inevitably many more than I'm aware of - but I'm pleased to have pretty much met my original specification (see above).
 
-* [x] **29 July**: Fully integrate Angular framework.
+## What could be improved
 
-* [x] **5 August**: Other CiviCRM entities.
+There were several project goals that I identified with my mentors as 'wishlist' items - those which were lower priority and I didn't get around to addressing, or didn't find an appropriate and elegant solution to. I would suggest that anyone seeking to expand this project further look to these areas, in addition to adding support for other CiviCRM features.
 
-* [x] **12 August**: ^
+- **Login journey**: To use CiviMobile, one has to be logged in to CiviCRM, otherwise all of the API calls would fail. As such, CiviMobile's index.php redirects unknown users to the underlying platform's (such as Wordpress or Drupal) login page, which may well be very mobile unfriendly. Once logged in they then have to select 'CiviMobile' from the toolbar of the normal desktop CiviCRM to get to the mobile site, which is a pretty unwieldy process. Unfortunately, I can't find a way for CiviMobile to present its own login window - much less in a clean, platform-independent way. The old implementation had a login page that only worked with Drupal but I was unable to get that to work. In an ideal world an end-user could save CiviMobile as a bookmark on their homescreen to be used as a web app, with login-prompts if necessary.
+- **Permissions**: CiviCRM has an extensive permissions system, with access to different resources restricted to a dynamic, varying group of users. CiviMobile assumes that the user has access to all of the resources that they interact with through the site, and has no clean way to deal with permissions errors. This was an issue that I identified late in the project, and I was unable to think of a compelling solution.
+- **Surveys**: The one regression from the previous implementation has been the exclusion of survey functionality. This was always at the bottom of my list of priorities as my mentors said that they had never heard of anyone using CiviMobile for that purpose, so I chose to expand the membership functionality instead. However, it should be simple enough for someone else to add it back in.
+- **Contact search**: I discussed with my mentors the ability to search for contacts by all fields; i.e. the search would find any query string match in any field of a contact. However, the only way we could think of to do this in Civi would be to send one API request for each field, which would necessitate recombining each list of results somehow. Without any sort of search 'relevancy' metric or easy de-duplication of results from the several lists of results, this would be tricky and complicated, and far too resource heavy. Seeing as Civi itself doesn't offer this functionality, we decided to just choose the appropriate field to search against (while allowing an override) based on the query.
+- **Event participant statuses**: The original CiviMobile implementation used hardcoded event participant status ids for checking in event participants (i.e. 1 = 'Attended'). I replicated this, but at a late stage discovered that these event statuses are configurable and 'Pending (pay later)' for example is just a label that doesn't have inherent meaning in CiviCRM. Hence 'checking someone in' is just assigning that participant a status id of 1 - which could be configured to have a different label. I couldn't think of a clever way around this, so I've left it as it is, which will work in 95% of cases. If admins want to use CiviMobile but also modify event participant statuses, they should leave statuses 1, 2, and 5 as they are.
 
-* [x] **19 Aug**: Wrap up.
+## Challenges I faced
 
-* [x] **23 Aug**: Final submission.
+Initially the main difficultly I had was that the programme conflicted with me being at university, so I lost almost a month of time at the start of the project.
+
+However, once I was able to focus exclusively on CiviMobile the main problem I faced was the occasionally sparse and confusing documentation of CiviCRM features (and particularly the API), spread out in several places. I am very grateful to my mentors at Compucorp, Matt and Guanhuan, who lent me their experience with Civi and were able to guide me through any difficult patches.
+
+## Looking to the future
+
+I've enjoyed my time working on this project a lot, but I can't realistically commit to actively developing it (at least, not during term-time). However I'd be very happy to provide any assistance I can and answer any questions anyone has, and help with adding features and fixes. My Github profile has my email address.
+
+## Original project log
+
+### 01/07
+After analysing the current implementation and researching Civi and its api, coming up with user stories for the site, and drawing up some wireframes, to date I have created the structure and design of the site in Angular, with placeholders. I have replicated contact and event functionality from the old implementation to the extent that the site loads lists of contacts and events, which are searchable, and preserves state when moving around the view hierarchy. In working to implement the individual contact view, I've discovered that the current site is just loading and splicing html of the contact view from the main Civi install instead of loading the contacts and profiles direct from the api, which seems unnecessary to me. I'm currently working on doing the latter instead.
+
+### 04/07
+I have now replicated almost all of the contact functionality from the existing implementation in my new Angular implementation. However, I've come across some issues relating to profile fields; the api doesn't seem to provide an obvious and easy way to get the 'type' of a given field ('text', 'date', 'radio', etc.) or the possible values for a 'radio' type without making separate api calls for each field. I've discovered that the previous implementation didn't handle non-text fields particularly well. I hope to resolve this either by api chaining or writing some server-side code to pre-generate profile json objects to be loaded easily in one call when the site first loads. However, the site now handles text-fields fine, which is the most important thing, so I'm going to move on to implementing basic events functionality.
+
+### 05/07
+I have resolved the issue of field types, using api-chaining. The contact edit and create forms can now correctly handle text fields, select fields with all potential options, date fields, and check-boxes. I have decided to not differentiate between radio and select fields, as the api refers to them both as 'select'. I haven't gotten onto looking at events just yet as this took more time than I thought it would; the api documentation is pretty poor in places so I've had to work around this and spend a fair amount of time working out it's behaviour using test data.
+
+### 06/07
+I spent some time styling the contact edit and create forms for both small and larger devices. Contact functionality is now pretty much at a par with the old implementation, though I haven't quite worked out how to present the choice of creating a new individual, organisation, etc. A drop-down from the contact-create icon seems easiest, though I'm loathe to load up an entire js library just for this one piece of functionality. Otherwise, I've finished basic events functionality (viewing and editing) though it needs to be styled. However, I may revise what I've done (hard coding fields to display) as by dynamically loading event fields and letting the end user choose which ones to display by choosing a profile in Civimobile settings (as done with contacts) we will get translations for non-English locales (among other end-user benefits) for free. This will also increase code-reusability, which will hopefully make the code more readable and reduce bugs. This will also hopefully make the extension more likely to be compatible with future Civi versions if they change event fields.
+
+### 12/07
+As I was away over the weekend it's been a few days since I updated the project log. Things are moving along well: I have resolved my issue with new contact creation UI with a pop-up dialog; I have implemented the geo-location search functionality for contacts; for events, I have implemented the event attendees page allowing organisers to register and check in participants, but as Civi profiles are not used in conjunction with events I have had to keep the hard-coded field names (though I'm loading the field labels from the API so as the preserve translations); I have improved the search for both contacts and events by giving a 'loading' and 'no results' indication when relevant. I have, however, encountered some new challenges: when an email field is added to a contact profile, Civimobile can view that field but any edits don't seem to be applied. I believe this is because both emails and phone numbers have their own separate API endpoint, but it seems illogical that those fields can't be updated along with all the others by calls to the contact endpoint. Nevertheless, these special cases should be easily resolvable.
+
+### 22/07
+Over the past week I have worked to improve search functionality greatly: for contacts, the search field applies some simple Regex rules to decide if a query is most likely a phone number, email address, or (by default) name. The chosen field is indicated by an icon, and the site will then search by that field; the choice, however, is manually overridable by tapping the icon and selecting from a dropdown. Ideally we would have easy search of all fields with one request, but the API doesn't allow this with one request and merging results from many different API requests would be challenging (no search relevance is returned) and undesirable from a performance perspective. I have also improved the geolocation-postcode, phone, and email search to match partially completed queries (as previously the entire phone number was necessary to find results, for example, due to issues with the API). For phone number queries some simple manipulation is used so as to match different number formats (- or . delimited; with or without the international prefix; dropping the preceding 0 of British local formats). I have also worked on the event participant check-in process: I have implemented a contribution page such that when checking in a participant for a paid event and their record indicated that they have yet to pay, a pop-up asks the organiser if they want to record a contribution for the event, automatically filling in the required fields if so before kicking them back to the participants page. Contributions of various types (donations, event fees, etc.) can be made in any currency and a source field allows notes to be recorded with each transaction. I have unfortunately continued to have to spend a fair bit of time working through inconsistencies and poorly-documented behaviour in the API (for which I have submitted bug reports and SE questions where appropriate) but I have mostly been able to work through these issues.
