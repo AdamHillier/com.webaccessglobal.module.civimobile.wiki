@@ -2,6 +2,8 @@ In July I was maintaining a project log for this project. Unfortunately I fell o
 
 ## What I was able to accomplish
 
+All of the code I've written for this project can be found [here](https://github.com/AdamHillier/com.webaccessglobal.module.civimobile/commits/master?author=AdamHillier). In practice, almost all of the code in this repository is my own, save for `/libraries`, one file in `/templates`, one in `/code`, and some configuration files.
+
 My project involved taking an existing implementation of CiviMobile developed several years ago and reimplementing it in Angular - refreshing and updating the interface, fixing buggy behaviour, and overhauling and greatly expanding the feature set.
 
 The list of features can be found in the README, and my original user stories document can be found [here](https://github.com/AdamHillier/com.webaccessglobal.module.civimobile/wiki/Current-functionality-and-user-stories).
@@ -17,6 +19,7 @@ There were several project goals that I identified with my mentors as 'wishlist'
 - **Surveys**: The one regression from the previous implementation has been the exclusion of survey functionality. This was always at the bottom of my list of priorities as my mentors said that they had never heard of anyone using CiviMobile for that purpose, so I chose to expand the membership functionality instead. However, it should be simple enough for someone else to add it back in.
 - **Contact search**: I discussed with my mentors the ability to search for contacts by all fields; i.e. the search would find any query string match in any field of a contact. However, the only way we could think of to do this in Civi would be to send one API request for each field, which would necessitate recombining each list of results somehow. Without any sort of search 'relevancy' metric or easy de-duplication of results from the several lists of results, this would be tricky and complicated, and far too resource heavy. Seeing as Civi itself doesn't offer this functionality, we decided to just choose the appropriate field to search against (while allowing an override) based on the query.
 - **Event participant statuses**: The original CiviMobile implementation used hardcoded event participant status ids for checking in event participants (i.e. 1 = 'Attended'). I replicated this, but at a late stage discovered that these event statuses are configurable and 'Pending (pay later)' for example is just a label that doesn't have inherent meaning in CiviCRM. Hence 'checking someone in' is just assigning that participant a status id of 1 - which could be configured to have a different label. I couldn't think of a clever way around this, so I've left it as it is, which will work in 95% of cases. If admins want to use CiviMobile but also modify event participant statuses, they should leave statuses 1, 2, and 5 as they are.
+- **Dependency handling**: I have just committed copies of JS and CSS libraries and referenced them directly. I also reference all of the JS and CSS (unminified) app files directly. This is a functional and adequate, but not ideal, solution. Ideally I would have used something like Bower, but I focused on other priorities. A proper build tool would also deal with minification and concatenation of app files. 
 
 ## Challenges I faced
 
